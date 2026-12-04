@@ -1,0 +1,370 @@
+{
+  "person": {
+    "name": "Russel Gandhi",
+    "pronouns": "he/him",
+    "tagline": "I build AI systems from first principles, then make them prove themselves.",
+    "location": "Bengaluru, India",
+    "summary": "B.Tech student in AI & Data Science at IIIT Bangalore and research intern at Carnegie Mellon University, working on mechanistic interpretability of LLMs. I like opening black boxes: hand-derived backprop, a physics engine from scratch, models pruned to 1% of their weights. Most of what I build gets tested in hackathons, where the scoreboard decides.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/russel-gandhi" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/" },
+      { "label": "Blog", "url": "https://russel-gandhi.github.io" },
+      { "label": "Email", "url": "mailto:russelgandhi@gmail.com" }
+    ]
+  },
+  "roles": [
+    {
+      "id": "cmu",
+      "title": "Research Intern",
+      "org": "Carnegie Mellon University",
+      "start": "2026-09",
+      "end": null,
+      "location": "Remote",
+      "summary": "Mechanistic interpretability of large language models: how transformers encode and process information, and how features and circuits form inside them.",
+      "sources": [
+        { "label": "LinkedIn experience", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/experience/" }
+      ]
+    },
+    {
+      "id": "aivancity",
+      "title": "Indo-French AI & Data Science Summer School",
+      "org": "aivancity, Paris",
+      "start": "2026-05",
+      "end": "2026-06",
+      "location": "Paris, France",
+      "summary": "Selected as 1 of 15 from 59 applicants. Agentic AI, Graph RAG, LiDAR photogrammetry and digital twins for city infrastructure, with a visit to the Région Île-de-France.",
+      "sources": [
+        { "label": "LinkedIn experience", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/experience/" }
+      ]
+    }
+  ],
+  "wins": [
+    {
+      "id": "ieee-dataport",
+      "event": "IEEE DataPort Hackathon 2026",
+      "result": "1st place",
+      "detail": "₹40,000 prize",
+      "project": "urbanpulse",
+      "team": ["Aadam Aftab Tamboli", "Bhavya Garg", "Jiya Merja"],
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7486686904223162370/" }
+      ]
+    },
+    {
+      "id": "buildathon",
+      "event": "Builders Buildathon, Mech Royale (Ohio State)",
+      "result": "2nd of 418",
+      "detail": "Team Seven Duce",
+      "project": "apexbastion",
+      "team": ["Bhavya Garg"],
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530383494695239680/" }
+      ]
+    },
+    {
+      "id": "novo-nordisk",
+      "event": "Novo Nordisk GBS Hackathon",
+      "result": "Winner",
+      "detail": "Agentic GxP audit assurance",
+      "project": "aegisx",
+      "team": [],
+      "sources": [
+        { "label": "About page", "url": "https://russel-gandhi.github.io/about/" },
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/aegisx" }
+      ]
+    },
+    {
+      "id": "cv-hackathon",
+      "event": "India Computer Vision Hackathon 2026 (RVCE)",
+      "result": "Top 10",
+      "detail": "From 35 finalist teams",
+      "project": "tamperguard",
+      "team": ["Jiya Merja", "Aadam Aftab Tamboli", "Bhavya Garg"],
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7498011700349194240/" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "apexbastion",
+      "name": "ApexBastion",
+      "oneLiner": "Autonomous Go bot for a 16-player mech battle royale: pathfinding, predictive aiming, cover selection. 50 ms per decision, 1 CPU, 512 MB, no internet.",
+      "tags": ["game AI", "Go"],
+      "featured": true,
+      "links": {},
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530383494695239680/" }
+      ]
+    },
+    {
+      "id": "kd",
+      "name": "Budget-Constrained Knowledge Distillation",
+      "oneLiner": "Trained a Fashion-MNIST student to keep 1% of its weights: 87.69% accuracy with 2,662 nonzero weights, vs 83.07% for prune-after-training.",
+      "tags": ["optimization", "PyTorch", "research"],
+      "featured": true,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/budget-constrained-knowledge-distillation",
+        "writeup": "https://russel-gandhi.github.io/writing/budget-constrained-knowledge-distillation/"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/budget-constrained-knowledge-distillation" }
+      ]
+    },
+    {
+      "id": "kahiye",
+      "name": "Kahiye",
+      "oneLiner": "Voice AI that joins India's teleconsultations as one more participant, so patients are heard in Bhojpuri, Hindi or English. Every intake note cites the line it came from.",
+      "tags": ["voice AI", "LiveKit", "FastAPI", "React"],
+      "featured": true,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/kahiye",
+        "demo": "https://kahiye-nvhq.onrender.com",
+        "video": "https://youtu.be/VBKZqBHN9I4"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/kahiye" }
+      ]
+    },
+    {
+      "id": "satyasutra",
+      "name": "SATYASUTRA",
+      "oneLiner": "Fact-checking and deepfake audit for Indian social media. Checks live sources, says \"cannot tell\" instead of guessing, and warns people during scam calls.",
+      "tags": ["LangGraph", "FastAPI", "Gemini", "trust & safety"],
+      "featured": true,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/SATYASUTRA",
+        "video": "https://www.youtube.com/watch?v=Ui2GTXgsvSg"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/SATYASUTRA" }
+      ]
+    },
+    {
+      "id": "urbanpulse",
+      "name": "UrbanPulse AI",
+      "oneLiner": "Explainable traffic-congestion forecasting with what-if scenarios for city planners. The model learned traffic behaviour, not individual roads.",
+      "tags": ["explainable AI", "ML pipeline"],
+      "featured": true,
+      "links": {},
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7486686904223162370/" }
+      ]
+    },
+    {
+      "id": "aegisx",
+      "name": "AegisX AI",
+      "oneLiner": "Agentic audit co-pilot for regulated (GxP) IT systems. AI findings are checked against database records and policy rules before anyone sees them.",
+      "tags": ["agents", "LangGraph", "RAG", "OPA"],
+      "featured": true,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/aegisx"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/aegisx" }
+      ]
+    },
+    {
+      "id": "pokerbot",
+      "name": "Poker Bot (Seven Duce)",
+      "oneLiner": "Discard Hold'em bot: Monte Carlo equity plus a small neural policy, evolved in a population battle royale. v4 beat v3 in 14 of 20 official-engine matches.",
+      "tags": ["RL", "evolution", "NumPy"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/Poker_Bot_Synergy"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/Poker_Bot_Synergy" }
+      ]
+    },
+    {
+      "id": "tamperguard",
+      "name": "TamperGuard",
+      "oneLiner": "Watches live IP-camera feeds and sends SMS alerts when image quality drops from tampering or natural causes. Classical vision plus ML, trained on 80,000+ images.",
+      "tags": ["computer vision"],
+      "featured": false,
+      "links": {},
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7498011700349194240/" }
+      ]
+    },
+    {
+      "id": "rematch",
+      "name": "Rematch",
+      "oneLiner": "Procurement agent that remembers how each supplier really negotiates, rehearses the deal, and drafts emails a person approves. Built for HackwithHyderabad 3.0.",
+      "tags": ["agent memory", "agents"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/Rematch"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/Rematch" }
+      ]
+    },
+    {
+      "id": "blast-radius",
+      "name": "Blast Radius",
+      "oneLiner": "Picks only the tests a patch can break, using per-line coverage, comparison-outcome maps and import fingerprints. Built for the RWX Blast Radius track.",
+      "tags": ["developer tools", "Python"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/blast-radius"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/blast-radius" }
+      ]
+    },
+    {
+      "id": "nn-from-scratch",
+      "name": "Neural Network from Scratch",
+      "oneLiner": "Backprop in raw NumPy with every gradient derived by hand, checked against PyTorch autograd, plus a public log of the mistakes along the way.",
+      "tags": ["NumPy", "fundamentals"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/neural-network-from-scratch"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/neural-network-from-scratch" }
+      ]
+    },
+    {
+      "id": "roboforge",
+      "name": "RoboForge Arena",
+      "oneLiner": "A 2D physics engine written from scratch in NumPy, where robots learn to fight through reinforcement learning and evolution.",
+      "tags": ["physics", "RL", "NumPy"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/2d-physics-engine-built-from-scratch"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/2d-physics-engine-built-from-scratch" }
+      ]
+    },
+    {
+      "id": "automix",
+      "name": "AutoMix AI",
+      "oneLiner": "AI DJ: separates stems, detects tempo and key, and beat-matches two tracks into a mix or mashup.",
+      "tags": ["audio", "Demucs"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/AutoMix-AI"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/AutoMix-AI" }
+      ]
+    },
+    {
+      "id": "ipo",
+      "name": "IPO Insight",
+      "oneLiner": "Leakage-safe, walk-forward ML on Indian IPO data, with honest uncertainty bounds and a pure-math allotment odds calculator.",
+      "tags": ["time series", "scikit-learn"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/ipo-ai-engine"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/ipo-ai-engine" }
+      ]
+    },
+    {
+      "id": "aml",
+      "name": "AML Intelligence System",
+      "oneLiner": "Local-LLM anti-money-laundering pipeline that quotes RBI, FATF and PMLA rules for each flag, backtested on Panama Papers shell companies.",
+      "tags": ["RAG", "local LLM"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/aml-detector"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/aml-detector" }
+      ]
+    },
+    {
+      "id": "nivaran",
+      "name": "Nivaran",
+      "oneLiner": "Civic issue reporting in your own language by voice, with Gemini triaging, verifying and routing each report.",
+      "tags": ["Gemini", "TypeScript"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/nivaran-community-hero"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/nivaran-community-hero" }
+      ]
+    },
+    {
+      "id": "text-classification",
+      "name": "Sparse vs Dense Text Features",
+      "oneLiner": "20 experiments comparing bag-of-words, TF-IDF, GloVe and BERT features across four classical models on Yahoo Answers.",
+      "tags": ["NLP", "coursework"],
+      "featured": false,
+      "links": {
+        "repo": "https://github.com/russel-gandhi/text-classification-tfidf-bert"
+      },
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/text-classification-tfidf-bert" }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "kd-post",
+      "title": "How we trained a neural network to keep just 1% of its weights",
+      "date": "2026-11-29",
+      "url": "https://russel-gandhi.github.io/writing/budget-constrained-knowledge-distillation/",
+      "sources": [
+        { "label": "Blog", "url": "https://russel-gandhi.github.io/writing/budget-constrained-knowledge-distillation/" }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "iiitb",
+      "school": "IIIT Bangalore",
+      "degree": "B.Tech, Artificial Intelligence and Data Science",
+      "start": "2025",
+      "end": "2029",
+      "sources": [
+        { "label": "LinkedIn education", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/education/" }
+      ]
+    }
+  ],
+  "honors": [
+    {
+      "id": "ipm",
+      "title": "Rank 7 in India, IPM Mega Final",
+      "issuer": "Institute for Promotion of Mathematics",
+      "date": "2021-10",
+      "sources": [
+        { "label": "LinkedIn honors", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/honors/" }
+      ]
+    },
+    {
+      "id": "picirql",
+      "title": "International rank 11, Mathematics Hall of Fame",
+      "issuer": "PiCirql: Clash of Pi",
+      "date": "2022-03",
+      "sources": [
+        { "label": "LinkedIn honors", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/honors/" }
+      ]
+    },
+    {
+      "id": "imo-school",
+      "title": "School rank 1, International Mathematics Olympiad",
+      "issuer": "Science Olympiad Foundation",
+      "date": "2022-03",
+      "sources": [
+        { "label": "LinkedIn honors", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/honors/" }
+      ]
+    },
+    {
+      "id": "nso-school",
+      "title": "School rank 1, National Science Olympiad (2021 and 2022)",
+      "issuer": "Science Olympiad Foundation",
+      "date": "2022-03",
+      "sources": [
+        { "label": "LinkedIn honors", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/honors/" }
+      ]
+    }
+  ]
+}

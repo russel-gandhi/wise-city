@@ -1,0 +1,399 @@
+:root {
+  --ink: #14110f;
+  --ink-soft: #4a433d;
+  --paper: #f4efe6;
+  --paper-deep: #e8e0d2;
+  --red: #b3102a;
+  --felt: #0f3d2b;
+  --felt-light: #1d5c43;
+  --gold: #e9c46a;
+  --line: #cfc5b4;
+
+  --pixel: "Silkscreen", ui-monospace, monospace;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 10px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- mode switch (always visible) ---------- */
+.mode-switch {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.mode-switch:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.mode-switch:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.mode-switch--cv {
+  background: var(--paper);
+  color: var(--ink);
+}
+.mode-switch--arena {
+  background: var(--felt);
+  color: var(--paper);
+}
+/* On phones the floating button would sit on top of the text while scrolling,
+   so in Recruiter mode it becomes a full-width bar instead. */
+@media (max-width: 43.99rem) {
+  .mode-switch--arena {
+    top: 0;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    border-width: 0 0 2px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .mode-switch--arena:hover,
+  .mode-switch--arena:active {
+    transform: none;
+    box-shadow: none;
+  }
+  .cv {
+    padding-top: 4rem;
+  }
+}
+
+/* ---------- recruiter mode ---------- */
+.cv {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 5rem 1.25rem 3rem;
+}
+
+.cv-hero h1 {
+  margin: 0.75rem 0 0.25rem;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.1;
+}
+.cv-tagline {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.cv-summary {
+  margin: 0 0 1.25rem;
+  max-width: 44rem;
+  color: var(--ink-soft);
+}
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cv-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.cv-links a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cv-meta {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.cv section {
+  margin-top: 3rem;
+}
+.label {
+  margin: 0 0 1rem;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.cv ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cv h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.cv p {
+  margin: 0.35rem 0;
+}
+
+.when {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.org {
+  font-weight: 400;
+}
+
+.sources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+}
+.sources a {
+  color: var(--ink-soft);
+  text-underline-offset: 3px;
+}
+.sources a:hover {
+  color: var(--red);
+}
+
+.roles {
+  display: grid;
+  gap: 1.25rem;
+}
+.role-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+}
+
+/* wins: the trophy shelf */
+.wins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+.win {
+  padding: 1rem;
+  background: var(--felt);
+  color: var(--paper);
+  border-radius: var(--radius);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.win-result {
+  font-family: var(--pixel);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--gold);
+}
+.win-event {
+  font-size: 1rem !important;
+}
+.win-detail,
+.win-team {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.win .sources a {
+  color: var(--paper);
+}
+.win .sources a:hover {
+  color: var(--gold);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem;
+  background: #fffaf2;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+.project > p {
+  flex: 1;
+}
+
+.tags {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 !important;
+}
+.tags li {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  background: var(--paper-deep);
+  border-radius: 999px;
+}
+
+.project-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-underline-offset: 3px;
+}
+
+.more {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.more > li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.two-col {
+  display: grid;
+  gap: 0 2rem;
+}
+@media (min-width: 44rem) {
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.plain > li {
+  padding: 0.35rem 0;
+}
+
+.cv-footer {
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- arena placeholder ---------- */
+.arena-placeholder {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 5rem 1.5rem 3rem;
+  text-align: center;
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at center, var(--felt-light) 0%, var(--felt) 60%, #08241a 100%);
+}
+.arena-title {
+  margin: 0;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 11vw, 5.5rem);
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--ink);
+}
+.arena-sub {
+  max-width: 32rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+.arena-status {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.arena-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 0.5rem;
+  padding: 0 1.25rem;
+  font-family: var(--pixel);
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.arena-cta:hover {
+  background: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
