@@ -12,6 +12,45 @@
       { "label": "Email", "url": "mailto:russelgandhi@gmail.com" }
     ]
   },
+  "stats": [
+    {
+      "id": "stat-mech-royale",
+      "value": 418,
+      "label": "teams in Mech Royale. We came 2nd.",
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530383494695239680/" }
+      ]
+    },
+    {
+      "id": "stat-kd",
+      "value": 87.69,
+      "decimals": 2,
+      "suffix": "%",
+      "label": "accuracy keeping just 1% of a network's weights",
+      "sources": [
+        { "label": "GitHub", "url": "https://github.com/russel-gandhi/budget-constrained-knowledge-distillation" }
+      ]
+    },
+    {
+      "id": "stat-prize",
+      "value": 40000,
+      "prefix": "₹",
+      "separator": ",",
+      "label": "first prize, IEEE DataPort Hackathon",
+      "sources": [
+        { "label": "LinkedIn post", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7486686904223162370/" }
+      ]
+    },
+    {
+      "id": "stat-ipm",
+      "value": 7,
+      "prefix": "#",
+      "label": "in India, IPM maths final",
+      "sources": [
+        { "label": "LinkedIn honors", "url": "https://www.linkedin.com/in/russel-gandhi-9087bb219/details/honors/" }
+      ]
+    }
+  ],
   "roles": [
     {
       "id": "cmu",

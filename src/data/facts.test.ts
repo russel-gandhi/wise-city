@@ -4,6 +4,7 @@ import { facts, projectById } from "./facts";
 // The site's honesty rule, enforced in code: every claim must link to where it can be checked.
 
 const sourced = [
+  ...facts.stats,
   ...facts.roles,
   ...facts.wins,
   ...facts.projects,

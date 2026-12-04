@@ -224,7 +224,63 @@ a {
   align-items: baseline;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* stats strip */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 1.5rem;
+}
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+.stat-number {
+  font-family: var(--pixel);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.1;
+}
+.stat-label {
+  margin: 0 !important;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
 /* wins: the trophy shelf */
+.flap-result {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+}
+.flap-result .split-flap-text {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+/* The electric frame draws outside its box; keep it from widening the page on phones. */
+.cv {
+  overflow-x: clip;
+}
+.wins > li {
+  display: grid;
+}
+.wins .electric-border {
+  display: grid;
+}
 .wins {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
@@ -240,7 +296,7 @@ a {
 }
 .win-result {
   font-family: var(--pixel);
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   line-height: 1.15;
   color: var(--gold);
 }
@@ -264,10 +320,24 @@ a {
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
 }
+.project-slot {
+  display: grid;
+}
+/* TiltedCard sizes its face absolutely; let ours follow the content instead, and keep text selectable. */
+.tilt {
+  align-items: stretch !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+.tilt .tilted-card__front {
+  position: relative;
+  height: 100%;
+}
 .project {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  height: 100%;
   padding: 1.1rem;
   background: #fffaf2;
   border: 2px solid var(--ink);
@@ -340,17 +410,38 @@ a {
 
 /* ---------- arena placeholder ---------- */
 .arena-placeholder {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: 1rem;
   padding: 5rem 1.5rem 3rem;
   text-align: center;
   color: var(--paper);
+  /* Shown before the shader loads, and if WebGL2 isn't available. */
   background:
     radial-gradient(ellipse at center, var(--felt-light) 0%, var(--felt) 60%, #08241a 100%);
+  overflow: hidden;
+}
+.arena-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+/* Darkens the middle of the swirl so the text keeps its contrast. */
+.arena-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 55% at center, rgba(8, 36, 26, 0.7) 0%, rgba(8, 36, 26, 0.2) 75%, transparent 100%);
+  pointer-events: none;
+}
+.arena-content {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
 }
 .arena-title {
   margin: 0;

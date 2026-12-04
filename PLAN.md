@@ -50,6 +50,37 @@ The narrator gets built in Phase 2, with the town.
 | **Vitest** | Tests for the logic that has to be correct: poker evaluator, IHT masks, the Satya matcher. |
 | Static hosting (GitHub Pages or Vercel) | No server is needed: every mini-game runs in the browser. |
 
+## React Bits components
+
+Source: [reactbits.dev](https://reactbits.dev) ([DavidHDev/react-bits](https://github.com/DavidHDev/react-bits), about 53k stars).
+
+**License: MIT + Commons Clause.** Using the components in your website is fine, including commercially. What you can't do is sell or redistribute the components themselves (as a kit, pack or port). Keeping them inside your site's repo is use "as part of a website"; we keep the copyright notice in each file.
+
+**How they get in:** each component is fetched from its registry entry (`https://reactbits.dev/r/<Name>-TS-CSS.json`) into `src/components/reactbits/<Name>/`, then read before it's used, because it's copied source, not a package. We use the TypeScript + plain CSS flavour because the project doesn't use Tailwind.
+
+**Weight:** I checked the dependencies of every pick. Most have none; the rest share `motion` or `gsap`. Nothing pulls in three.js. Each effect is lazy-loaded where it's used and switched off for `prefers-reduced-motion`.
+
+| Where | Component | Why it fits |
+|---|---|---|
+| Arena landing | **Balatro** | Swirling shader background inspired by the poker roguelike. Recoloured to felt green, card red and gold, it's a poker table that's alive. |
+| Arena → town | **PixelTransition** | A pixel-dissolve wipe when you press "Enter the arena". |
+| Recruiter mode: wins | **SplitFlapText** | "2ND OF 418" flips in like an airport departure board. |
+| Recruiter mode: numbers | **CountUp** | 418, 87.69%, ₹40,000 count up when scrolled into view. |
+| Recruiter mode: 1st place | **ElectricBorder** | Only on the IEEE win, so it means something. |
+| Recruiter mode: projects | **TiltedCard** | Featured projects as playing cards that tilt toward the cursor. |
+| Narrator captions | **TextType** | Captions type out in step with the "In this town…" voice. |
+| Card Room | **FlipCard** | Dealing and revealing hands. |
+| Pruning Lab | **ElasticSlider** | The 100% → 1% weights slider. |
+| Satya Desk | **DecryptedText** + **StatusMark** | The verdict unscrambles, then a ✓ / ✗ / "cannot tell" mark. |
+| The Zone | **TargetCursor** | Crosshair cursor during the survival game. |
+| Kahiye Booth | **VoicePill** | Voice-call UI for the Bhojpuri character. |
+| Mistakes Museum | **StickerPeel** | Peel back a framed bug to read how it was fixed. |
+| Everywhere (subtle) | **ClickSpark** | Small sparks on click. Off in Recruiter mode. |
+
+Rule of thumb: the arena can be loud, but **Recruiter mode stays fast and calm**. It gets SplitFlapText, CountUp, one ElectricBorder and TiltedCard. No full-screen shaders there: ElectricBorder is a small WebGL canvas around a single card, and it stops drawing when it's off screen. Balatro is lazy-loaded, so Recruiter mode never downloads it.
+
+Added 2026-12-05 (branch `feat/react-bits`): Balatro, SplitFlapText, CountUp, ElectricBorder, TiltedCard. Fetch more with `node tools/add-reactbits.mjs <Name>`.
+
 ## One source of truth
 
 `src/data/facts.json` holds every claim (wins, projects, roles, numbers), each with a **source URL**. Three things read it:

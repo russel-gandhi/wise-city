@@ -20,6 +20,18 @@ export interface Person {
   links: Link[];
 }
 
+/** A headline number. Shown with a count-up, so it must be exact. */
+export interface Stat {
+  id: string;
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  separator?: string;
+  label: string;
+  sources: Source[];
+}
+
 export interface Role {
   id: string;
   title: string;
@@ -85,6 +97,7 @@ export interface Honor {
 
 export interface Facts {
   person: Person;
+  stats: Stat[];
   roles: Role[];
   wins: Win[];
   projects: Project[];

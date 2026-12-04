@@ -9,7 +9,11 @@ afterEach(cleanup);
 describe("RecruiterMode", () => {
   it("shows every win and every project", () => {
     render(<RecruiterMode />);
-    for (const w of facts.wins) expect(screen.getByText(w.event)).toBeTruthy();
+    for (const w of facts.wins) {
+      expect(screen.getByText(w.event)).toBeTruthy();
+      // The flip board is decorative; the real result must still be readable by screen readers.
+      expect(screen.getByText(w.result)).toBeTruthy();
+    }
     for (const p of facts.projects) {
       expect(screen.getAllByRole("heading", { name: p.name }).length).toBeGreaterThan(0);
     }
@@ -19,6 +23,7 @@ describe("RecruiterMode", () => {
     const { container } = render(<RecruiterMode />);
     const rendered = container.querySelectorAll('a[aria-label^="Source:"]').length;
     const expected = [
+      ...facts.stats,
       ...facts.roles,
       ...facts.wins,
       ...facts.projects,

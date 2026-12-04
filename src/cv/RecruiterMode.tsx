@@ -2,6 +2,7 @@ import { facts, projectById, type Project } from "../data/facts";
 import { Cards } from "../components/Cards";
 import { Sources } from "../components/Sources";
 import { formatMonth, formatRange } from "./dates";
+import { FlapResult, GoldSpark, StatNumber, TiltCard } from "./effects";
 
 const linkLabels: Record<keyof Project["links"], string> = {
   demo: "Live demo",
@@ -27,7 +28,7 @@ function ProjectLinks({ project }: { project: Project }) {
 }
 
 export function RecruiterMode() {
-  const { person, roles, wins, projects, writing, education, honors } = facts;
+  const { person, stats, roles, wins, projects, writing, education, honors } = facts;
   const featured = projects.filter((p) => p.featured);
   const more = projects.filter((p) => !p.featured);
 
@@ -50,6 +51,19 @@ export function RecruiterMode() {
         </p>
       </header>
 
+      <section aria-labelledby="numbers">
+        <h2 id="numbers" className="sr-only">By the numbers</h2>
+        <ul className="stats">
+          {stats.map((s) => (
+            <li key={s.id} className="stat">
+              <StatNumber stat={s} />
+              <p className="stat-label">{s.label}</p>
+              <Sources sources={s.sources} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="now">
         <h2 id="now" className="label">Now</h2>
         <ul className="roles">
@@ -71,17 +85,22 @@ export function RecruiterMode() {
       <section aria-labelledby="wins">
         <h2 id="wins" className="label">Wins</h2>
         <ul className="wins">
-          {wins.map((w) => (
-            <li key={w.id} className="win">
-              <p className="win-result">{w.result}</p>
-              <h3 className="win-event">{w.event}</h3>
-              <p className="win-detail">
-                {projectById(w.project)?.name} · {w.detail}
-              </p>
-              {w.team.length > 0 && <p className="win-team">With {w.team.join(", ")}</p>}
-              <Sources sources={w.sources} />
-            </li>
-          ))}
+          {wins.map((w) => {
+            const card = (
+              <div className="win">
+                <div className="win-result">
+                  <FlapResult text={w.result} />
+                </div>
+                <h3 className="win-event">{w.event}</h3>
+                <p className="win-detail">
+                  {projectById(w.project)?.name} · {w.detail}
+                </p>
+                {w.team.length > 0 && <p className="win-team">With {w.team.join(", ")}</p>}
+                <Sources sources={w.sources} />
+              </div>
+            );
+            return <li key={w.id}>{w.result.startsWith("1st") ? <GoldSpark>{card}</GoldSpark> : card}</li>;
+          })}
         </ul>
       </section>
 
@@ -89,16 +108,20 @@ export function RecruiterMode() {
         <h2 id="projects" className="label">Selected projects</h2>
         <ul className="projects">
           {featured.map((p) => (
-            <li key={p.id} className="project">
-              <h3>{p.name}</h3>
-              <p>{p.oneLiner}</p>
-              <ul className="tags" aria-label="Topics">
-                {p.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-              <ProjectLinks project={p} />
-              <Sources sources={p.sources} />
+            <li key={p.id} className="project-slot">
+              <TiltCard>
+                <div className="project">
+                  <h3>{p.name}</h3>
+                  <p>{p.oneLiner}</p>
+                  <ul className="tags" aria-label="Topics">
+                    {p.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  <ProjectLinks project={p} />
+                  <Sources sources={p.sources} />
+                </div>
+              </TiltCard>
             </li>
           ))}
         </ul>
