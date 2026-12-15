@@ -3,6 +3,7 @@ import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "re
 /** Booth games, by room id. Each loads only when its building is opened. */
 const GAMES: Record<string, () => Promise<{ default: ComponentType }>> = {
   satya: () => import("./satya/SatyaDesk"),
+  kahiye: () => import("./kahiye/KahiyeBooth"),
 };
 
 export const hasGame = (roomId: string) => roomId in GAMES;

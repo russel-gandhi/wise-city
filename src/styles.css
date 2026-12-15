@@ -965,3 +965,163 @@ a {
 .satya-sources {
   font-size: 0.85rem;
 }
+
+/* Kahiye Booth */
+.kahiye-note,
+.kahiye-credit {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.kahiye-credit {
+  margin: 0.75rem 0 0;
+}
+.kahiye-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.kahiye-controls .town-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.kahiye-lang {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 0 0 auto;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.kahiye-lang legend {
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.kahiye-lang label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 32px;
+  cursor: pointer;
+}
+.kahiye-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 40rem) {
+  .kahiye-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+.kahiye-call {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 22rem;
+  margin: 0 !important;
+  padding: 0.25rem !important;
+  overflow-y: auto;
+  list-style: none;
+}
+.kahiye-empty {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.kahiye-line {
+  padding: 0.5rem 0.7rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: 6px;
+}
+.kahiye-line p {
+  margin: 0.1rem 0 !important;
+}
+.kahiye-line--patient {
+  border-left-color: var(--red);
+}
+.kahiye-line--doctor {
+  border-left-color: var(--felt-light);
+}
+.kahiye-line--kahiye {
+  background: #fff3cf;
+  border-left-color: var(--gold);
+}
+.kahiye-line.is-focus {
+  outline: 3px solid var(--gold);
+}
+.kahiye-who {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.kahiye-id {
+  font-family: var(--pixel);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+.kahiye-said {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.kahiye-original {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.kahiye-intake {
+  padding: 0.7rem;
+  background: var(--paper-deep);
+  border-radius: 6px;
+}
+.kahiye-intake h3,
+.kahiye-summary h3 {
+  margin: 0 0 0.5rem !important;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 0.9rem !important;
+}
+.kahiye-intake ul {
+  display: grid;
+  gap: 0.5rem;
+}
+.kahiye-intake li {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.85rem;
+}
+.kahiye-field {
+  font-weight: 700;
+}
+.kahiye-intake li.is-filled .kahiye-field {
+  color: var(--felt);
+}
+.kahiye-value--empty {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.kahiye-cite {
+  margin: 0 0.15rem;
+  padding: 0 0.35rem;
+  font-family: var(--pixel);
+  font-size: 0.7rem;
+  color: var(--ink);
+  background: var(--gold);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.kahiye-summary {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 2px dashed var(--felt-light);
+  border-radius: 6px;
+}
+.kahiye-sub {
+  margin: 0.5rem 0 0.25rem !important;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.kahiye-family {
+  font-size: 1.05rem;
+}
