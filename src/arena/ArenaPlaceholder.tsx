@@ -42,7 +42,7 @@ export function ArenaPlaceholder() {
             Enter Wise City
           </a>
           <a className="arena-cta arena-cta--quiet" href={hrefFor.cv}>
-            Just the CV
+            Recruiter mode
           </a>
         </div>
       </div>

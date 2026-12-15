@@ -58,12 +58,16 @@ a {
   top: 1rem;
 }
 
-/* ---------- mode switch (always visible) ---------- */
-.mode-switch {
+/* ---------- top-right nav: Home + the other mode (town and CV only) ---------- */
+.mode-switch-bar {
   position: fixed;
   top: 0.75rem;
   right: 0.75rem;
   z-index: 50;
+  display: flex;
+  gap: 0.5rem;
+}
+.mode-switch {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -84,6 +88,10 @@ a {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--ink);
 }
+.mode-switch--home {
+  background: var(--ink);
+  color: var(--paper);
+}
 .mode-switch--cv {
   background: var(--paper);
   color: var(--ink);
@@ -92,25 +100,20 @@ a {
   background: var(--felt);
   color: var(--paper);
 }
-/* On phones the floating button would sit on top of the text while scrolling,
-   so in Recruiter mode it becomes a full-width bar instead. */
+/* On phones in Recruiter mode, floating buttons would sit on top of the text while scrolling,
+   so the nav becomes a full-width strip instead. */
 @media (max-width: 43.99rem) {
-  .mode-switch--arena {
+  .mode-switch-bar:has(.mode-switch--arena) {
     top: 0;
     left: 0;
     right: 0;
     justify-content: center;
-    border-width: 0 0 2px;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .mode-switch--arena:hover,
-  .mode-switch--arena:active {
-    transform: none;
-    box-shadow: none;
+    padding: 0.4rem;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
   }
   .cv {
-    padding-top: 4rem;
+    padding-top: 4.5rem;
   }
 }
 
@@ -553,7 +556,7 @@ a {
 }
 .town-hud--top {
   top: 0.75rem;
-  right: 11rem; /* leave room for the Recruiter mode button */
+  right: 17rem; /* leave room for the Home and Recruiter mode buttons */
 }
 .town-hud--bottom {
   bottom: 0.75rem;
