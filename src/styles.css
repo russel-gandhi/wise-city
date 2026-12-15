@@ -1249,3 +1249,124 @@ a {
   font-size: 0.8rem;
   opacity: 0.8;
 }
+
+/* Pruning Lab */
+.lab-controls {
+  display: grid;
+  gap: 0.4rem;
+}
+.lab-slider {
+  width: 100%;
+  accent-color: var(--felt-light);
+  min-height: 32px;
+}
+.lab-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.lab-method {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.lab-method:disabled {
+  opacity: 0.5;
+}
+.lab-method legend {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.lab-method label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+}
+.lab-readout {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+@media (min-width: 36rem) {
+  .lab-readout {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+}
+.lab-big {
+  display: grid;
+  padding: 0.6rem 0.9rem;
+  color: var(--paper);
+  background: var(--felt);
+  border-radius: 8px;
+}
+.lab-acc {
+  font-family: var(--pixel);
+  font-size: 2rem;
+  color: var(--gold);
+}
+.lab-acc-label {
+  font-size: 0.8rem;
+}
+.lab-facts {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0 !important;
+  font-size: 0.9rem;
+}
+.lab-compare {
+  color: var(--red);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(40, 1fr);
+  gap: 2px;
+}
+.lab-grid span {
+  aspect-ratio: 1;
+  background: var(--paper-deep);
+  border-radius: 50%;
+}
+.lab-grid span.is-on {
+  background: var(--red);
+}
+.lab-grid-note,
+.lab-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.lab-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+  gap: 0.4rem;
+  margin: 0.75rem 0 0 !important;
+}
+.lab-gallery li {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.3rem;
+  font-size: 0.7rem;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+.lab-gallery li.is-right {
+  border-color: var(--felt-light);
+}
+.lab-gallery li.is-wrong {
+  border-color: var(--red);
+  background: #fbe3e6;
+}
+.lab-thumb {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}

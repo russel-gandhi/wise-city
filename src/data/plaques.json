@@ -33,7 +33,7 @@
   },
   "pruning": {
     "what": "A neural network trained to keep just 1% of its weights, holding 87.69% accuracy on Fashion-MNIST.",
-    "play": "Coming soon: drag a slider from 100% down to 1% of the weights and watch accuracy hold. For now, the write-up is inside."
+    "play": "Slide from 100% down to 1% of the weights. A real model classifies images live as it shrinks."
   },
   "kahiye": {
     "what": "Kahiye: a voice AI that joins India's teleconsultations, so patients are heard in Bhojpuri, Hindi or English.",

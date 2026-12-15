@@ -8,3 +8,4 @@ dist
 tools/.models/
 tools/audition/
 public/audition/
+tools/.kd/
