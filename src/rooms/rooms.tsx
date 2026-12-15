@@ -205,11 +205,10 @@ export const ROOMS: RoomDef[] = [
   },
   {
     id: "olympiad",
-    kind: "soon",
+    kind: "content",
     blurb: "Maths olympiads, before all this",
     body: () => (
       <>
-        <Soon game="a maths puzzle that opens the gate (with a skip button)." />
         <ul className="room-list">
           {facts.honors.map((h) => (
             <li key={h.id}>
