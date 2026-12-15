@@ -6,7 +6,36 @@ Status: **draft, waiting for your OK**. Research behind this: [RESEARCH.md](RESE
 
 **Seven Duce Arena** (decided 2026-12-05).
 
-## "In this town…" narrator
+## Phase 2b: plaques and a walking avatar (planned 2026-12-15, waiting for your OK)
+
+### 1. Voice: dropped
+- Remove the narrator audio, the browser-speech fallback, the mute button and the `M` key, plus `useNarrator`, `narrator.json`, `tools/narrate*.py` and the audition files.
+- The Kokoro model files (about 200 MB in the gitignored `tools/.models/`) get deleted only if you say so.
+
+### 2. Plaques instead
+Every building gets a plaque with three parts:
+- **Name**
+- **What it is**: one or two sentences, drawn from `facts.json` so it stays accurate.
+- **How to play**: game buildings say what you'll do and the controls; content rooms say what's inside.
+
+Where plaques show up:
+- **At the door:** walk up to a building and its plaque pops up at the bottom with a "Go in" button. This replaces the plain "Go into X" hint, so you know what a building is before you enter.
+- **Inside:** the same plaque sits at the top of the room panel, where the voice caption used to be.
+- **In the world:** a small signpost sprite stands next to each door, so the town shows there's something to read.
+
+Data lives in `src/data/plaques.json`. A test fails if any building lacks a plaque or a "how to play" line.
+
+### 3. A character whose legs move
+
+| Option | What it is | Effort | Catch |
+|---|---|---|---|
+| **A. GBA-era 2D, Ninja Adventure pack (recommended)** | [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) is CC0, top-down 16×16, and every character has a **4-frame walk cycle in all 4 directions**, plus matching village tilesets. The town gets re-skinned in that one style. The engine, map, tests and pathfinding stay. | 1 session | It's a ninja/village theme, not poker. The Card Room and others keep their names on signs. |
+| B. 2D avatar that looks like you | The [LPC character generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator): pick hair, skin and clothes to look like Russel, and get walk cycles in 4 directions. | 2 sessions | Mixed licenses (CC-BY-SA / GPL / OGA-BY) mean a credits file. The characters are taller (64 px frames), so the town needs LPC tiles too. |
+| C. Real 3D | three.js + React Three Fiber + the `ecctrl` controller, with a CC0 animated character ([KayKit](https://kaylousberg.itch.io/kaykit-character-animations) or [Quaternius](https://quaternius.com/packs/universalanimationlibrary.html)) that has idle, walk and run. | Weeks, a rewrite | Heavy on phones. Back in head-to-head comparison with Bruno Simon. |
+
+On "like FireRed": we can match the *style* (top-down, GBA-era, 4-direction walking) but can't use Pokémon's actual sprites or tiles, because they're Nintendo's copyrighted art. Option A is that style with free art.
+
+## "In this town…" narrator (dropped 2026-12-15, kept for the record)
 
 Each room plays a ~5 second deadpan voice line on first entry, in the format of the Nov 2026 Roblox "huss huss huss" meme: *in this town everybody does X, not me, I do Y*, then a pant. Captions are always shown.
 
@@ -34,7 +63,6 @@ Each room plays a ~5 second deadpan voice line on first entry, in the format of 
 | Kahiye Booth | In this town, voice AI only speaks English. Mine speaks Bhojpuri. *huss huss huss* |
 | Microscope | In this town, everybody uses LLMs. Not me. I open them up and look inside. *huss huss huss* |
 | Trophy Hall | In this town, everybody goes to hackathons for the free pizza. Not me. First place. *huss huss huss* |
-| Mistakes Museum | In this town, everybody hides their bugs. Not me. I framed them. *huss huss huss* |
 | Olympiad Gate | In this town, everybody hates maths. I was rank seven in India. *huss huss huss* |
 | Paris Window | In this town, everybody applied. Fifteen got picked. *huss huss huss* |
 
@@ -74,7 +102,6 @@ Source: [reactbits.dev](https://reactbits.dev) ([DavidHDev/react-bits](https://g
 | Satya Desk | **DecryptedText** + **StatusMark** | The verdict unscrambles, then a ✓ / ✗ / "cannot tell" mark. |
 | The Zone | **TargetCursor** | Crosshair cursor during the survival game. |
 | Kahiye Booth | **VoicePill** | Voice-call UI for the Bhojpuri character. |
-| Mistakes Museum | **StickerPeel** | Peel back a framed bug to read how it was fixed. |
 | Everywhere (subtle) | **ClickSpark** | Small sparks on click. Off in Recruiter mode. |
 
 Rule of thumb: the arena can be loud, but **Recruiter mode stays fast and calm**. It gets SplitFlapText, CountUp, one ElectricBorder and TiltedCard. No full-screen shaders there: ElectricBorder is a small WebGL canvas around a single card, and it stops drawing when it's off screen. Balatro is lazy-loaded, so Recruiter mode never downloads it.
@@ -100,10 +127,103 @@ Update one file and the whole site follows. This also keeps the site honest, whi
 ### Phase 2: The town
 - Overworld map, avatar, arrow keys/WASD, tap-to-walk on phones, camera follow.
 - Buildings with doors that open React panels. Achievements tracker.
-- Content-only rooms: **Trophy Hall, Library (blog), Paris Window, Mistakes Museum**.
+- Content-only rooms: **Trophy Hall, Library (blog), Paris Window** (Mistakes Museum removed 2026-12-05 at your request).
 - **Done when:** you can walk to every building on desktop and phone.
 
-### Phase 3: Mini-games, in order of payoff vs effort
+#### Phase 2 in detail (planned 2026-12-05)
+
+**Architecture**
+- `src/town/` holds the Kaplay game, mounted in a `<Town>` React component, lazy-loaded so Recruiter mode never downloads Kaplay.
+- **The map is code, not a Tiled file:** an ASCII grid in `src/town/map.ts` (one character per 16px tile, letters for building doors). It's easy to edit and easy to test. A test runs a breadth-first search from the spawn point and fails if any door can't be reached, so a map edit can never wall off a building.
+- **Game → React through a tiny event bus:** `enterBuilding(id)` / `leaveBuilding()`. React owns everything with text: the room panels, captions, the mute button and the building directory. Kaplay only draws and moves. Text stays accessible and selectable, and the game code stays small.
+- **While a panel is open, the game pauses.** Esc or the close button returns you to the town, standing at the door.
+
+**Controls**
+- Arrow keys or WASD to walk, Enter or Space at a door to go in.
+- **Tap or click anywhere to walk there** (straight-line steering that stops at walls). That's what phones get.
+- A **"Directory" button** lists every building and jumps straight in. It's for keyboard and screen-reader users, and for anyone who doesn't want to walk.
+
+**Town layout** (about 40 × 28 tiles at 16px, drawn at 3× scale, camera follows)
+
+```
+            [Olympiad Gate]
+  [Library]   [Microscope]   [Paris Window]
+  [Trophy Hall]   ( 7♣2♦ plaza )   [Card Room]
+  [Satya Desk]  [The Zone]
+     [Kahiye Booth]   [Pruning Lab]
+                 [ spawn / arena gate ]
+```
+
+**What each building does in Phase 2**
+- **Real content now:** Trophy Hall (wins and stats, from `facts.json`), Library (blog posts plus the repos as "books"), Paris Window (aivancity, 1 of 15 from 59), and the Microscope as a text room about your CMU work. Its interactive neuron view is Phase 3.
+- **Phase 3 buildings** (Card Room, The Zone, Pruning Lab, Satya Desk, Kahiye Booth, Olympiad Gate) open to an "Opening soon" panel with the real project summary and links, so no door is ever a dead end.
+
+**Narrator**
+- `src/data/narrator.json`: one line per building, plus the arena gate.
+- On first entry: plays `public/voice/<id>.ogg`, with captions typed out by React Bits **TextType**. Once per building per visit.
+- Mute: `M` key plus a speaker button, saved in `localStorage`. Off in Recruiter mode.
+- Until the Kokoro files exist, the browser's built-in speech stands in, so the feature works from day one.
+
+**Kokoro voice** (`tools/narrate.py`, run with `uv`)
+- Uses **kokoro-onnx** (MIT) instead of the PyTorch package. No PyTorch, no system espeak install (it bundles its own), and it runs on your Python 3.13. Earlier I said the PyTorch version needs Python 3.12 plus an espeak-ng installer; this avoids both.
+- The model files live in `tools/.models/`, which is gitignored. Only the generated `.ogg` files (a few KB each) are committed.
+- **Audition first:** 2 lines × `am_fenrir` / `am_michael` / `am_puck` × 2 speeds go to `tools/audition/`. You listen and pick, and then all lines get generated.
+
+**Art**
+- Kenney **Tiny Town** (tiles and buildings) and **Tiny Dungeon** (characters), both CC0 at 16×16. A credit line goes in the footer anyway.
+- Signs and building names are drawn in the Silkscreen font, so the whole thing reads as one style.
+
+**Downloads this phase needs** (all to this project, none run as programs)
+
+| File | From | Size | License |
+|---|---|---|---|
+| `kenney_tiny-town.zip` | opengameart.org | 178 KB | CC0 |
+| `kenney_tinydungeon.zip` | opengameart.org | 96 KB | CC0 |
+| `kokoro-v1.0.fp16.onnx` | github.com/thewh1teagle/kokoro-onnx releases | 169 MB | Apache-2.0 weights |
+| `voices-v1.0.bin` | same release | 26 MB | Apache-2.0 |
+| Python packages `kokoro-onnx`, `soundfile` (via uv) | PyPI | ~40 MB with onnxruntime | MIT / BSD |
+
+**Order of work** (on branch `feat/town`)
+1. Map, movement, camera, doors, panels (placeholder art first, so the feel can be judged early)
+2. Swap in the Kenney art
+3. Content rooms
+4. Narrator with the browser-speech placeholder
+5. Kokoro audition, then your pick, then the real voice files
+6. Directory, achievements, phone pass, tests, build
+
+**Tests**
+- Map: every door is reachable from spawn, and every building id in the map exists in `narrator.json` and the room registry.
+- Narrator: every line stays short, at most 18 words before the "huss" (about 6 seconds at a deadpan pace). Some draft lines run over, for example the Card Room's 22 words, so those get trimmed.
+- Movement maths (steering toward a tapped point, wall stops) as plain functions with unit tests.
+- Room panels render with source links.
+
+### Phase 3 in detail: make every booth playable (planned 2026-12-15, waiting for your OK)
+
+**Shared rules**
+- Each game lives in `src/games/<id>/` and loads only when you open that building. The game sits at the top of the room; the project write-up and links stay underneath.
+- **No second Kaplay.** Starting it twice breaks it (the black-sign bug), so the games use plain React plus a 2D canvas where needed.
+- Every game works with keyboard, mouse and touch, and has a plain-text result for screen readers.
+- When a game ships, its plaque's "Coming soon" becomes the real how-to-play. The honesty test flips: a plaque may only say "How to play" for a game that exists.
+
+**The games, smallest first**
+
+| # | Building | The game | Real thing behind it | Size |
+|---|---|---|---|---|
+| 1 | **Satya Desk** | Type a claim about Russel ("won 1st at the Buildathon"). The desk answers **Supported** (with the source), **Contradicted** (with the real figure, e.g. "2nd of 418", and the source) or **Cannot tell**. Example claims as one-tap chips. | `facts.json`, matched deterministically: no LLM, no key, works offline. A test table of 20+ claims pins every verdict. | S |
+| 2 | **Olympiad Gate** | Three short maths puzzles of rising difficulty, written for this site and checked by tests. Hints, a skip button, and the gate "opens" on solve. | Your IPM rank 7, IMO school rank 1 | S |
+| 3 | **Kahiye Booth** | Replay of Kahiye's **own** scripted sample consultation (`backend/src/kahiye/sample.json` in your repo): Sunita Devi speaks Bhojpuri, Dr Rao English, Asha Hindi. You pick the subtitle language, and the intake checklist fills in as the call goes, each value citing its line. | The real demo data your team wrote, so I invent no Bhojpuri. Credit and link to the repo. | S–M |
+| 4 | **Microscope** | A small network on screen: inputs are your projects, hidden "neurons" are themes (builds from scratch, game AI, India-first, trust & evidence, agents). Click a neuron to light up the projects that make it fire. Labelled honestly as a toy with hand-set weights, not a trained model. | Mech-interp framing, `facts.json` tags | S–M |
+| 5 | **The Zone** | 30-second survival on a 2D canvas: the safe circle shrinks, chaser bots close in, and you dodge with arrows, WASD or a touch joystick. Score = seconds survived, best time saved. Bot logic borrows ApexBastion's ideas (predictive chase, zone pressure), written from scratch. | ApexBastion, 2nd of 418 | M |
+| 6 | **Card Room** | One hand of **Discard Hold'em** (3 hole cards, discard one after the flop) against **your actual trained bot**: the v4 champion weights (`champion_v4.json`, 16 KB) and preflop table, ported to TypeScript. Fold, call, raise or all-in, then pick your discard. | `pokerbot/agent.py` + `core.py`, rules from `Starter_Kit/engine.py`. A **parity test** runs your Python on fixed hands (uv, NumPy only) and checks the TypeScript evaluator, features and network give the same outputs. | L |
+| 7 | **Pruning Lab** | Slide from 100% down to 1% of the weights: a weight grid empties and accuracy updates. | Needs a decision, see below. | M |
+
+**Decision needed for the Pruning Lab.** Your KD repo has the run logs but **no saved model weights**. Two options:
+- **(a) Live model (recommended):** retrain once on your laptop with the repo's own code, about 10 minutes on your RTX 3050. That needs PyTorch (about 2.5 GB with CUDA) and Fashion-MNIST (about 30 MB). I'd export the sparse students at 100/20/5/2/1% plus 300 test images (about 0.5 MB total), so the browser classifies real images live as you slide. Labelled "retrained with the same recipe"; your published numbers stay alongside.
+- **(b) No retraining:** the slider plots the **real accuracy curves from your run logs** (IHT vs one-shot pruning), with an animated weight grid. Honest and light, but no live classification.
+
+**Order:** 1 → 2 → 3 → 4 → 5 → 6 → 7, each committed on its own with its tests. Card Room is the biggest; if it fights back, every other booth still ships.
+
+### Phase 3: Mini-games, in order of payoff vs effort (original sketch)
 1. **Pruning Lab.** A slider from 100% down to 1% of the weights, with real accuracy numbers. I'd export your actual student weights at each budget from the KD repo (Python, run once with uv) and classify sample Fashion-MNIST images live in the browser.
 2. **Seven Duce Card Room.** Discard Hold'em against your real bot. I checked: its policy is a 30→16→6 network plus a linear skip, about 600 weights, so a JS port is small. The hand evaluator and Monte Carlo equity get ported too, with a parity test against the Python on fixed hands.
 3. **Satya Desk.** Claim in, then a verdict with sources or "cannot tell". Deterministic matching against `facts.json` in v1, so no API key and no cost. An LLM can be added later.
