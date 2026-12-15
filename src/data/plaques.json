@@ -1,0 +1,42 @@
+{
+  "olympiad": {
+    "what": "Before the hackathons, there was maths: rank 7 in India at the IPM Mega Final, and school rank 1 in the International Maths Olympiad.",
+    "play": "See the olympiad record inside. Coming soon: a maths puzzle that opens the gate, with a skip button."
+  },
+  "library": {
+    "what": "Writing and code: the write-up on training a network to keep 1% of its weights, and every public repo as a book on the shelf.",
+    "play": "Pick a book to open its code on GitHub, or read the post."
+  },
+  "microscope": {
+    "what": "Research intern at Carnegie Mellon, working on mechanistic interpretability: what large language models actually compute inside.",
+    "play": "Read about the research. Coming soon: click the neurons of a tiny network and see which projects make them fire."
+  },
+  "paris": {
+    "what": "The Indo-French AI summer school at aivancity, Paris: 1 of 15 students picked from 59 applicants.",
+    "play": "See what the two weeks covered: agentic AI, Graph RAG, and digital twins for city infrastructure."
+  },
+  "card-room": {
+    "what": "Seven Duce, a Discard Hold'em poker bot: Monte Carlo equity plus a small neural network, evolved in a population battle royale.",
+    "play": "Coming soon: play a hand against the actual trained bot. For now, the project and its code are inside."
+  },
+  "trophy": {
+    "what": "The scoreboard: 1st at IEEE DataPort, 2nd of 418 at the Ohio State Buildathon, the Novo Nordisk hackathon win, and top 10 at RVCE.",
+    "play": "Walk in to see every win, the numbers behind it, and a link to check each one."
+  },
+  "zone": {
+    "what": "ApexBastion: a Go bot for a 16-player mech battle royale with 50 ms per decision, 1 CPU and no internet. It came 2nd of 418.",
+    "play": "Coming soon: survive a shrinking circle for 30 seconds while bots hunt you. For now, the project is inside."
+  },
+  "satya": {
+    "what": "SATYASUTRA: checks claims, photos and voice notes against live sources, and says \"cannot tell\" instead of guessing.",
+    "play": "Coming soon: type a claim about Russel and get a verdict with sources. For now, the demo video and code are inside."
+  },
+  "pruning": {
+    "what": "A neural network trained to keep just 1% of its weights, holding 87.69% accuracy on Fashion-MNIST.",
+    "play": "Coming soon: drag a slider from 100% down to 1% of the weights and watch accuracy hold. For now, the write-up is inside."
+  },
+  "kahiye": {
+    "what": "Kahiye: a voice AI that joins India's teleconsultations, so patients are heard in Bhojpuri, Hindi or English.",
+    "play": "Coming soon: listen in on a subtitled call. For now, the live demo and video are inside."
+  }
+}

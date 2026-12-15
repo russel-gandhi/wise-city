@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "../usePrefersReducedMotion";
 // Lazy, so Recruiter mode never downloads the shader.
 const Balatro = lazy(() => import("../components/reactbits/Balatro/Balatro"));
 
-/** Stands in for the walkable arena until Phase 2 lands. Honest about it. */
+/** The landing screen in front of the town. */
 export function ArenaPlaceholder() {
   const reduced = usePrefersReducedMotion();
   return (
@@ -36,10 +36,15 @@ export function ArenaPlaceholder() {
         <p className="arena-sub">
           A portfolio you walk around. Every building is a playable version of something Russel built.
         </p>
-        <p className="arena-status">Under construction. The doors open soon.</p>
-        <a className="arena-cta" href={hrefFor.cv}>
-          Read the CV meanwhile
-        </a>
+        <p className="arena-status">Arrow keys or WASD to walk · tap on a phone</p>
+        <div className="arena-actions">
+          <a className="arena-cta" href={hrefFor.town}>
+            Enter the arena
+          </a>
+          <a className="arena-cta arena-cta--quiet" href={hrefFor.cv}>
+            Just the CV
+          </a>
+        </div>
       </div>
     </main>
   );

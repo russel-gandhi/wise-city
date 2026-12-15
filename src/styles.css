@@ -488,3 +488,390 @@ a {
     animation: none !important;
   }
 }
+
+/* ---------- landing actions ---------- */
+.arena-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.arena-cta--quiet {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--paper);
+  box-shadow: none;
+}
+.arena-cta--quiet:hover {
+  background: rgba(244, 239, 230, 0.12);
+}
+
+/* ---------- the town ---------- */
+.town {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+.town-stage {
+  position: absolute;
+  inset: 0;
+}
+.town-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+.town-canvas:focus-visible {
+  outline: none;
+}
+.town-loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-family: var(--pixel);
+  color: var(--gold);
+  background: var(--ink);
+}
+.town-hud {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.town-hud > * {
+  pointer-events: auto;
+}
+.town-hud--top {
+  top: 0.75rem;
+  right: 11rem; /* leave room for the Recruiter mode button */
+}
+.town-hud--bottom {
+  bottom: 0.75rem;
+}
+.town-brand,
+.town-visited {
+  padding: 0.3rem 0.6rem;
+  font-family: var(--pixel);
+  font-size: 0.75rem;
+  background: rgba(20, 17, 15, 0.78);
+  border-radius: 6px;
+}
+.town-brand {
+  color: var(--gold);
+}
+.town-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.town-btn:hover {
+  background: var(--gold);
+}
+.town-btn--go {
+  margin-left: auto;
+  background: var(--gold);
+}
+.town-key {
+  padding: 0 0.3rem;
+  font-size: 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+@media (hover: none) {
+  .town-key {
+    display: none;
+  }
+}
+.town-credit {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  margin: 0;
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+@media (max-width: 43.99rem) {
+  .town-hud--top {
+    top: 3.5rem; /* under the full-width Recruiter bar */
+    right: 0.75rem;
+  }
+  .town-credit {
+    display: none;
+  }
+}
+
+/* ---------- rooms ---------- */
+.room-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  /* Starts below the Recruiter mode button so it never covers "Back to town". */
+  padding: 4rem 1rem 1rem;
+  background: rgba(8, 36, 26, 0.55);
+}
+.room {
+  width: min(46rem, 100%);
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.room-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--felt);
+  color: var(--paper);
+  border-bottom: 3px solid var(--ink);
+}
+.room-head h2 {
+  margin: 0;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+.room-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  font-family: var(--pixel);
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.room-body {
+  padding: 1rem 1.25rem 1.5rem;
+}
+.room-body p {
+  margin: 0.5rem 0;
+}
+.room-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.room-lede {
+  font-weight: 600;
+}
+.room-sub {
+  margin-top: 1.25rem !important;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 0.9rem !important;
+  color: var(--red);
+  text-transform: uppercase;
+}
+.room-soon {
+  padding: 0.6rem 0.8rem;
+  background: #fff3cf;
+  border-left: 4px solid var(--gold);
+  border-radius: 4px;
+}
+.room-win-result {
+  font-family: var(--pixel);
+  color: var(--red);
+}
+.room-project {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+.room-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-weight: 600;
+}
+.room-body ul,
+.room-body ol {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.room-list > li {
+  padding: 0.35rem 0;
+}
+.room-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+.room-stats > li {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+}
+.room-wins {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem !important;
+}
+.room-wins > li {
+  padding: 0.75rem;
+  color: var(--paper);
+  background: var(--felt);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+.room-wins .sources a {
+  color: var(--paper);
+}
+.room-win-flap {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+.room-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.book {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 9rem;
+  padding: 0.6rem 0.7rem;
+  text-decoration: none;
+  background: #fffaf2;
+  border: 2px solid var(--ink);
+  border-left-width: 6px;
+  border-radius: 4px;
+}
+.book:hover {
+  background: var(--gold);
+}
+.book-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.book-tags {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.dir-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+}
+.dir-item {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: #fffaf2;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dir-item:hover {
+  background: var(--gold);
+}
+.dir-name {
+  font-family: var(--pixel);
+  font-size: 0.9rem;
+}
+.dir-seen {
+  color: var(--felt-light);
+}
+.dir-blurb {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- plaques ---------- */
+.plaque {
+  display: grid;
+  gap: 0.35rem;
+}
+.plaque p {
+  margin: 0;
+}
+.plaque-name {
+  font-family: var(--pixel);
+  font-size: 1rem;
+  color: var(--gold);
+}
+.plaque-what {
+  line-height: 1.45;
+}
+.plaque-label {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0 0.4rem;
+  font-family: var(--pixel);
+  font-size: 0.7rem;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 3px;
+  vertical-align: 0.1em;
+}
+/* At the door: a brass-edged sign over the bottom of the screen. */
+.door-plaque {
+  position: absolute;
+  left: 50%;
+  bottom: 4.25rem;
+  z-index: 20;
+  display: grid;
+  gap: 0.75rem;
+  width: min(36rem, calc(100% - 1.5rem));
+  transform: translateX(-50%);
+  padding: 0.9rem 1rem;
+  color: var(--paper);
+  background: rgba(20, 17, 15, 0.92);
+  border: 3px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.door-plaque .town-btn--go {
+  justify-self: end;
+  margin: 0;
+}
+/* Inside: the same plaque, under the room's title. */
+.room-plaque {
+  padding: 0.8rem 1.25rem;
+  color: var(--paper);
+  background: var(--ink);
+  border-bottom: 2px solid var(--gold);
+}
