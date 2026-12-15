@@ -29,7 +29,7 @@ describe("town wiring", () => {
   });
 
   it("says 'Coming soon' exactly when a booth's game isn't built yet", () => {
-    for (const room of ROOMS.filter((r) => r.kind === "soon")) {
+    for (const room of ROOMS.filter((r) => r.kind === "game")) {
       const play = plaqueMap[room.id].play;
       if (hasGame(room.id)) expect(play, `${room.id} has a game but its plaque says "Coming soon"`).not.toMatch(/Coming soon/);
       else expect(play, `${room.id} promises a game that doesn't exist yet`).toMatch(/Coming soon/);

@@ -7,8 +7,8 @@ import { GameSlot, hasGame } from "../games";
 
 export interface RoomDef {
   id: string;
-  /** "soon" rooms get a mini-game in Phase 3; for now they show the real project. */
-  kind: "content" | "soon";
+  /** "game" rooms have a playable booth (or a "coming soon" note until it exists). */
+  kind: "content" | "game";
   /** One line for the directory. */
   blurb: string;
   body: () => ReactNode;
@@ -135,7 +135,7 @@ export const ROOMS: RoomDef[] = [
   },
   {
     id: "microscope",
-    kind: "content",
+    kind: "game",
     blurb: "Mechanistic interpretability research at Carnegie Mellon",
     body: () => {
       const role = facts.roles.find((r) => r.id === "cmu")!;
@@ -151,7 +151,7 @@ export const ROOMS: RoomDef[] = [
             behaviour. It's the same itch as hand-deriving backprop or pruning a model to 1% of its weights: open
             the box and check.
           </p>
-          <Soon game="click the neurons of a tiny network and watch which projects make them fire." />
+          <GameSlot roomId="microscope" />
           <Sources sources={role.sources} />
         </>
       );
@@ -176,31 +176,31 @@ export const ROOMS: RoomDef[] = [
   },
   {
     id: "card-room",
-    kind: "soon",
+    kind: "game",
     blurb: "Seven Duce: the poker bot",
     body: () => <SoonRoom roomId="card-room" projectId="pokerbot" game="a hand of Discard Hold'em against the actual trained bot." />,
   },
   {
     id: "zone",
-    kind: "soon",
+    kind: "game",
     blurb: "ApexBastion: 2nd of 418 in a bot battle royale",
     body: () => <SoonRoom roomId="zone" projectId="apexbastion" game="survive a shrinking circle while bots hunt you." />,
   },
   {
     id: "pruning",
-    kind: "soon",
+    kind: "game",
     blurb: "A network that keeps 1% of its weights",
     body: () => <SoonRoom roomId="pruning" projectId="kd" game="drag a slider from 100% down to 1% of the weights and watch accuracy hold." />,
   },
   {
     id: "satya",
-    kind: "soon",
+    kind: "game",
     blurb: "SATYASUTRA: fact-checks that say \"cannot tell\"",
     body: () => <SoonRoom roomId="satya" projectId="satyasutra" game={'type a claim about Russel and get a verdict with sources, or "cannot tell".'} />,
   },
   {
     id: "kahiye",
-    kind: "soon",
+    kind: "game",
     blurb: "Kahiye: voice AI that speaks Bhojpuri",
     body: () => <SoonRoom roomId="kahiye" projectId="kahiye" game="a phone call with a Bhojpuri-speaking villager, subtitled live." />,
   },

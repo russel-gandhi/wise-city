@@ -4,6 +4,7 @@ import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "re
 const GAMES: Record<string, () => Promise<{ default: ComponentType }>> = {
   satya: () => import("./satya/SatyaDesk"),
   kahiye: () => import("./kahiye/KahiyeBooth"),
+  microscope: () => import("./microscope/Microscope"),
 };
 
 export const hasGame = (roomId: string) => roomId in GAMES;

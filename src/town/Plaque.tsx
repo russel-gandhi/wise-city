@@ -14,7 +14,7 @@ export function plaqueFor(id: string): PlaqueText | undefined {
 export function Plaque({ id, name, compact = false }: { id: string; name?: string; compact?: boolean }) {
   const p = plaqueFor(id);
   if (!p) return null;
-  const game = roomById(id)?.kind === "soon";
+  const game = roomById(id)?.kind === "game";
   return (
     <div className={`plaque${compact ? " plaque--compact" : ""}`}>
       {name && <p className="plaque-name">{name}</p>}

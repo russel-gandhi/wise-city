@@ -9,7 +9,7 @@
   },
   "microscope": {
     "what": "Research intern at Carnegie Mellon, working on mechanistic interpretability: what large language models actually compute inside.",
-    "play": "Read about the research. Coming soon: click the neurons of a tiny network and see which projects make them fire."
+    "play": "Click a neuron in the toy network to see which projects make it fire, or click a project to see what it excites."
   },
   "paris": {
     "what": "The Indo-French AI summer school at aivancity, Paris: 1 of 15 students picked from 59 applicants.",

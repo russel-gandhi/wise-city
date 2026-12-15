@@ -1125,3 +1125,65 @@ a {
 .kahiye-family {
   font-size: 1.05rem;
 }
+
+/* Microscope */
+.micro-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.micro-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.micro-edge {
+  stroke: var(--line);
+  stroke-linecap: round;
+  transition: stroke-width 200ms ease;
+}
+.micro-edge.is-live {
+  stroke: var(--gold);
+}
+.micro-node {
+  cursor: pointer;
+  outline: none;
+}
+.micro-node circle {
+  fill: var(--felt-light);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: fill-opacity 200ms ease;
+}
+.micro-node--neuron circle {
+  fill: var(--red);
+}
+.micro-node:focus-visible circle {
+  stroke: var(--gold);
+  stroke-width: 4;
+}
+.micro-label {
+  font-size: 13px;
+  fill: var(--ink-soft);
+}
+.micro-node.is-live .micro-label {
+  fill: var(--ink);
+  font-weight: 700;
+}
+.micro-label--neuron {
+  font-family: var(--pixel);
+  font-size: 12px;
+}
+.micro-readout {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  background: var(--paper-deep);
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .micro-edge,
+  .micro-node circle {
+    transition: none;
+  }
+}
