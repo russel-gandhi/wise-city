@@ -875,3 +875,90 @@ a {
   background: var(--ink);
   border-bottom: 2px solid var(--gold);
 }
+
+/* ---------- booth games ---------- */
+.game {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: #fffaf2;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+.game-loading {
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+}
+
+/* Satya Desk */
+.satya-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+.satya-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.satya-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+.satya-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+.satya-chip {
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  color: var(--ink);
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.satya-chip:hover {
+  background: var(--gold);
+}
+.satya-verdict {
+  padding: 0.8rem 1rem;
+  border-left: 6px solid;
+  border-radius: 6px;
+}
+.satya-verdict p {
+  margin: 0.25rem 0;
+}
+.satya-verdict--supported {
+  background: #e3f3ea;
+  border-color: var(--felt-light);
+}
+.satya-verdict--contradicted {
+  background: #fbe3e6;
+  border-color: var(--red);
+}
+.satya-verdict--cannot_tell {
+  background: var(--paper-deep);
+  border-color: var(--ink-soft);
+}
+.satya-claim {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.satya-badge {
+  font-family: var(--pixel);
+  font-size: 1.05rem;
+}
+.satya-sources {
+  font-size: 0.85rem;
+}

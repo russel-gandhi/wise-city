@@ -29,7 +29,7 @@
   },
   "satya": {
     "what": "SATYASUTRA: checks claims, photos and voice notes against live sources, and says \"cannot tell\" instead of guessing.",
-    "play": "Coming soon: type a claim about Russel and get a verdict with sources. For now, the demo video and code are inside."
+    "play": "Type a claim about Russel, or tap an example. The desk says Supported, Contradicted or Cannot tell, and shows its sources."
   },
   "pruning": {
     "what": "A neural network trained to keep just 1% of its weights, holding 87.69% accuracy on Fashion-MNIST.",

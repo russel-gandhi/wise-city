@@ -3,6 +3,7 @@ import { facts, projectById, type Project } from "../data/facts";
 import { Sources } from "../components/Sources";
 import { FlapResult, StatNumber } from "../cv/effects";
 import { formatMonth, formatRange } from "../cv/dates";
+import { GameSlot, hasGame } from "../games";
 
 export interface RoomDef {
   id: string;
@@ -49,12 +50,12 @@ function Soon({ game }: { game: string }) {
 
 const winFor = (projectId: string) => facts.wins.find((w) => w.project === projectId);
 
-function SoonRoom({ projectId, game }: { projectId: string; game: string }) {
+function SoonRoom({ roomId, projectId, game }: { roomId: string; projectId: string; game: string }) {
   const project = projectById(projectId)!;
   const win = winFor(projectId);
   return (
     <>
-      <Soon game={game} />
+      {hasGame(roomId) ? <GameSlot roomId={roomId} /> : <Soon game={game} />}
       {win && (
         <p className="room-win">
           <span className="room-win-result">{win.result}</span> {win.event}
@@ -177,31 +178,31 @@ export const ROOMS: RoomDef[] = [
     id: "card-room",
     kind: "soon",
     blurb: "Seven Duce: the poker bot",
-    body: () => <SoonRoom projectId="pokerbot" game="a hand of Discard Hold'em against the actual trained bot." />,
+    body: () => <SoonRoom roomId="card-room" projectId="pokerbot" game="a hand of Discard Hold'em against the actual trained bot." />,
   },
   {
     id: "zone",
     kind: "soon",
     blurb: "ApexBastion: 2nd of 418 in a bot battle royale",
-    body: () => <SoonRoom projectId="apexbastion" game="survive a shrinking circle while bots hunt you." />,
+    body: () => <SoonRoom roomId="zone" projectId="apexbastion" game="survive a shrinking circle while bots hunt you." />,
   },
   {
     id: "pruning",
     kind: "soon",
     blurb: "A network that keeps 1% of its weights",
-    body: () => <SoonRoom projectId="kd" game="drag a slider from 100% down to 1% of the weights and watch accuracy hold." />,
+    body: () => <SoonRoom roomId="pruning" projectId="kd" game="drag a slider from 100% down to 1% of the weights and watch accuracy hold." />,
   },
   {
     id: "satya",
     kind: "soon",
     blurb: "SATYASUTRA: fact-checks that say \"cannot tell\"",
-    body: () => <SoonRoom projectId="satyasutra" game={'type a claim about Russel and get a verdict with sources, or "cannot tell".'} />,
+    body: () => <SoonRoom roomId="satya" projectId="satyasutra" game={'type a claim about Russel and get a verdict with sources, or "cannot tell".'} />,
   },
   {
     id: "kahiye",
     kind: "soon",
     blurb: "Kahiye: voice AI that speaks Bhojpuri",
-    body: () => <SoonRoom projectId="kahiye" game="a phone call with a Bhojpuri-speaking villager, subtitled live." />,
+    body: () => <SoonRoom roomId="kahiye" projectId="kahiye" game="a phone call with a Bhojpuri-speaking villager, subtitled live." />,
   },
   {
     id: "olympiad",
