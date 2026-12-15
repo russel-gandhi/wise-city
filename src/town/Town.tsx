@@ -95,11 +95,11 @@ export default function Town({ room }: { room?: string }) {
 
   return (
     <main id="main" className="town">
-      <h1 className="sr-only">Seven Duce Arena: a town you can walk around</h1>
+      <h1 className="sr-only">Wise City: a town you can walk around</h1>
       <div ref={canvasRef} className="town-stage" />
 
       <div className="town-hud town-hud--top">
-        <span className="town-brand">Seven Duce Arena</span>
+        <span className="town-brand">Wise City</span>
         <span className="town-visited">
           Visited {BUILDINGS.filter((b) => visited.has(b.id)).length}/{BUILDINGS.length}
         </span>

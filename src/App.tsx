@@ -11,7 +11,7 @@ export function App() {
   const { mode, room } = useRoute();
 
   useEffect(() => {
-    document.title = mode === "cv" ? "Russel Gandhi · CV" : "Seven Duce Arena · Russel Gandhi";
+    document.title = mode === "cv" ? "Russel Gandhi · CV" : "Wise City · Russel Gandhi";
     if (mode !== "town") window.scrollTo(0, 0);
   }, [mode]);
 

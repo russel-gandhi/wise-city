@@ -8,7 +8,7 @@ export function ModeSwitch({ mode }: { mode: Mode }) {
       className={`mode-switch ${toCv ? "mode-switch--cv" : "mode-switch--arena"}`}
       href={toCv ? hrefFor.cv : hrefFor.town}
     >
-      {toCv ? "Recruiter mode" : "Enter the arena"}
+      {toCv ? "Recruiter mode" : "Enter Wise City"}
     </a>
   );
 }

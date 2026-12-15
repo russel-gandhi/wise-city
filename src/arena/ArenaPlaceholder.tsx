@@ -29,9 +29,9 @@ export function ArenaPlaceholder() {
       <div className="arena-content">
         <Cards size={96} />
         <h1 className="arena-title">
-          Seven Duce
+          Wise
           <br />
-          Arena
+          City
         </h1>
         <p className="arena-sub">
           A portfolio you walk around. Every building is a playable version of something Russel built.
@@ -39,7 +39,7 @@ export function ArenaPlaceholder() {
         <p className="arena-status">Arrow keys or WASD to walk · tap on a phone</p>
         <div className="arena-actions">
           <a className="arena-cta" href={hrefFor.town}>
-            Enter the arena
+            Enter Wise City
           </a>
           <a className="arena-cta arena-cta--quiet" href={hrefFor.cv}>
             Just the CV
