@@ -1187,3 +1187,65 @@ a {
     transition: none;
   }
 }
+
+/* The Zone */
+.zone-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+.zone-hp {
+  flex: 1;
+  min-width: 6rem;
+  height: 0.7rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.zone-hp span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transition: width 120ms linear;
+}
+.zone-stage {
+  position: relative;
+}
+.zone-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  touch-action: none;
+}
+.zone-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--paper);
+  background: rgba(8, 36, 26, 0.72);
+  border-radius: 6px;
+}
+.zone-overlay p {
+  max-width: 26rem;
+  margin: 0;
+}
+.zone-result {
+  font-family: var(--pixel);
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+.zone-help {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}

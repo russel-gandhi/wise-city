@@ -5,6 +5,7 @@ const GAMES: Record<string, () => Promise<{ default: ComponentType }>> = {
   satya: () => import("./satya/SatyaDesk"),
   kahiye: () => import("./kahiye/KahiyeBooth"),
   microscope: () => import("./microscope/Microscope"),
+  zone: () => import("./zone/Zone"),
 };
 
 export const hasGame = (roomId: string) => roomId in GAMES;

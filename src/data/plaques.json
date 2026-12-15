@@ -25,7 +25,7 @@
   },
   "zone": {
     "what": "ApexBastion: a Go bot for a 16-player mech battle royale with 50 ms per decision, 1 CPU and no internet. It came 2nd of 418.",
-    "play": "Coming soon: survive a shrinking circle for 30 seconds while bots hunt you. For now, the project is inside."
+    "play": "Survive 30 seconds as the circle shrinks and bots hunt you. Arrows, WASD, or drag."
   },
   "satya": {
     "what": "SATYASUTRA: checks claims, photos and voice notes against live sources, and says \"cannot tell\" instead of guessing.",
