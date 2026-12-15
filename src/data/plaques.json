@@ -17,7 +17,7 @@
   },
   "card-room": {
     "what": "Seven Duce, a Discard Hold'em poker bot: Monte Carlo equity plus a small neural network, evolved in a population battle royale.",
-    "play": "Coming soon: play a hand against the actual trained bot. For now, the project and its code are inside."
+    "play": "Play hands against the actual trained bot. Bet, then throw one card away after the flop."
   },
   "trophy": {
     "what": "The scoreboard: 1st at IEEE DataPort, 2nd of 418 at the Ohio State Buildathon, the Novo Nordisk hackathon win, and top 10 at RVCE.",

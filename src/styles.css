@@ -1370,3 +1370,125 @@ a {
   height: 56px;
   image-rendering: pixelated;
 }
+
+/* Card Room */
+.cards--intro p {
+  margin: 0 0 0.75rem;
+}
+.cards-session {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+.cards-session .is-up {
+  color: var(--felt-light);
+}
+.cards-session .is-down {
+  color: var(--red);
+}
+.felt {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  background: radial-gradient(ellipse at center, var(--felt-light), var(--felt) 75%);
+  border: 6px solid #5b3a1e;
+  border-radius: 18px;
+}
+.felt-row,
+.felt-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.felt-board {
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+.felt-who,
+.felt-stack,
+.felt-pot {
+  font-family: var(--pixel);
+  font-size: 0.75rem;
+  color: var(--paper);
+}
+.felt-who {
+  min-width: 3rem;
+}
+.felt-stack {
+  margin-left: auto;
+}
+.felt-pot {
+  margin-left: 0.5rem;
+  color: var(--gold);
+}
+.felt-cards {
+  display: flex;
+  gap: 0.35rem;
+}
+.felt-discard {
+  margin-left: 0.5rem;
+  opacity: 0.55;
+  transform: rotate(-8deg);
+}
+.pc {
+  display: inline-grid;
+  place-items: center;
+  align-content: center;
+  width: 2.6rem;
+  height: 3.6rem;
+  padding: 0;
+  font: inherit;
+  line-height: 1;
+  color: var(--ink);
+  background: #fffaf2;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+.pc--red {
+  color: var(--red);
+}
+.pc-rank {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.pc-suit {
+  font-size: 1.15rem;
+}
+.pc--back {
+  background: repeating-linear-gradient(45deg, var(--red) 0 6px, #8c0c21 6px 12px);
+}
+.pc--pick {
+  cursor: pointer;
+  outline-offset: 2px;
+}
+.pc--pick:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+.cards-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+.cards-prompt {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.cards-log {
+  max-height: 9rem;
+  margin: 0 !important;
+  padding: 0.5rem 0.75rem 0.5rem 1.75rem !important;
+  overflow-y: auto;
+  list-style: decimal !important;
+  font-size: 0.85rem;
+  background: var(--paper-deep);
+  border-radius: 6px;
+}
+.cards-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
