@@ -4,7 +4,7 @@ Status: **draft, waiting for your OK**. Research behind this: [RESEARCH.md](RESE
 
 ## Name
 
-**Seven Duce Arena** (decided 2026-12-05).
+**Wise City** (renamed 2026-12-15; was "Seven Duce Arena"). The 7♣ 2♦ cards stay as the logo, and "Seven Duce" lives on as the poker bot's team name.
 
 ## Phase 2b: plaques and a walking avatar (planned 2026-12-15, waiting for your OK)
 
@@ -210,7 +210,6 @@ Update one file and the whole site follows. This also keeps the site honest, whi
 | # | Building | The game | Real thing behind it | Size |
 |---|---|---|---|---|
 | 1 | **Satya Desk** | Type a claim about Russel ("won 1st at the Buildathon"). The desk answers **Supported** (with the source), **Contradicted** (with the real figure, e.g. "2nd of 418", and the source) or **Cannot tell**. Example claims as one-tap chips. | `facts.json`, matched deterministically: no LLM, no key, works offline. A test table of 20+ claims pins every verdict. | S |
-| 2 | **Olympiad Gate** | Three short maths puzzles of rising difficulty, written for this site and checked by tests. Hints, a skip button, and the gate "opens" on solve. | Your IPM rank 7, IMO school rank 1 | S |
 | 3 | **Kahiye Booth** | Replay of Kahiye's **own** scripted sample consultation (`backend/src/kahiye/sample.json` in your repo): Sunita Devi speaks Bhojpuri, Dr Rao English, Asha Hindi. You pick the subtitle language, and the intake checklist fills in as the call goes, each value citing its line. | The real demo data your team wrote, so I invent no Bhojpuri. Credit and link to the repo. | S–M |
 | 4 | **Microscope** | A small network on screen: inputs are your projects, hidden "neurons" are themes (builds from scratch, game AI, India-first, trust & evidence, agents). Click a neuron to light up the projects that make it fire. Labelled honestly as a toy with hand-set weights, not a trained model. | Mech-interp framing, `facts.json` tags | S–M |
 | 5 | **The Zone** | 30-second survival on a 2D canvas: the safe circle shrinks, chaser bots close in, and you dodge with arrows, WASD or a touch joystick. Score = seconds survived, best time saved. Bot logic borrows ApexBastion's ideas (predictive chase, zone pressure), written from scratch. | ApexBastion, 2nd of 418 | M |
