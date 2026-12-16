@@ -446,14 +446,39 @@ a {
   justify-items: center;
   gap: 1rem;
 }
+/* A nod to Vice City's 80s Miami look: a brush script in a sunset gradient (Mr Dafoe, OFL), not Rockstar's logo. */
 .arena-title {
+  display: grid;
+  justify-items: center;
   margin: 0;
-  font-family: var(--pixel);
   font-weight: 400;
-  font-size: clamp(2.5rem, 11vw, 5.5rem);
   line-height: 1;
-  color: var(--gold);
-  text-shadow: 4px 4px 0 var(--ink);
+}
+.arena-title-wise {
+  padding: 0 0.25em 0.1em; /* room for the script's swashes, which background-clip would cut */
+  font-family: "Mr Dafoe", cursive;
+  font-size: clamp(4.5rem, 20vw, 9rem);
+  transform: rotate(-6deg);
+  background: linear-gradient(180deg, #ffd86b 0%, #ff8a5c 30%, #ff3e9a 55%, #b45cff 75%, #2fd8f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 62, 154, 0.55)) drop-shadow(3px 4px 0 var(--ink));
+}
+.arena-title-city {
+  margin-top: -0.6em;
+  font-family: var(--pixel);
+  font-size: clamp(1.6rem, 6vw, 2.8rem);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em; /* balances the trailing letter-spacing */
+  color: #2fd8f0;
+  text-shadow: 0 0 10px rgba(47, 216, 240, 0.6), 3px 3px 0 var(--ink);
+}
+.arena-tagline {
+  margin: -0.25rem 0 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #ffd1e6;
 }
 .arena-sub {
   max-width: 32rem;
@@ -568,6 +593,20 @@ a {
   font-size: 0.75rem;
   background: rgba(20, 17, 15, 0.78);
   border-radius: 6px;
+}
+.town-wanted .star {
+  font-family: system-ui, sans-serif; /* Silkscreen has no star glyph */
+  font-size: 1.05rem;
+  line-height: 1;
+  vertical-align: -0.1em;
+  color: rgba(255, 255, 255, 0.45);
+}
+.town-wanted .star--on {
+  color: #ffd86b;
+  text-shadow: 0 0 6px rgba(255, 216, 107, 0.8);
+}
+.town-wanted-count {
+  opacity: 0.7;
 }
 .town-brand {
   color: var(--gold);

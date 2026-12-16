@@ -4,6 +4,7 @@ import type { TownHandle } from "./game";
 import { acquireTown, releaseTown } from "./instance";
 import { Plaque } from "./Plaque";
 import { useVisited } from "./useVisited";
+import { MAX_STARS, wantedStars } from "./wanted";
 import { roomById, ROOMS } from "../rooms/rooms";
 import { hrefFor } from "../useMode";
 
@@ -100,9 +101,7 @@ export default function Town({ room }: { room?: string }) {
 
       <div className="town-hud town-hud--top">
         <span className="town-brand">Wise City</span>
-        <span className="town-visited">
-          Visited {BUILDINGS.filter((b) => visited.has(b.id)).length}/{BUILDINGS.length}
-        </span>
+        <WantedMeter seen={BUILDINGS.filter((b) => visited.has(b.id)).length} total={BUILDINGS.length} />
       </div>
 
       <div className="town-hud town-hud--bottom">
@@ -197,5 +196,25 @@ export default function Town({ room }: { room?: string }) {
         by Pixel-Boy &amp; AAA · <a href="https://kenney.nl" target="_blank" rel="noreferrer">Kenney</a> (both CC0)
       </p>
     </main>
+  );
+}
+
+/** GTA-style wanted level: fills as you visit buildings, with the plain count beside it. */
+function WantedMeter({ seen, total }: { seen: number; total: number }) {
+  const stars = wantedStars(seen, total);
+  return (
+    <span className="town-visited town-wanted" role="status" aria-label={`Wanted level ${stars} of ${MAX_STARS}: ${seen} of ${total} buildings visited`}>
+      <span aria-hidden="true">
+        Wanted{" "}
+        {Array.from({ length: MAX_STARS }, (_, i) => (
+          <span key={i} className={i < stars ? "star star--on" : "star"}>
+            {i < stars ? "★" : "☆"}
+          </span>
+        ))}{" "}
+        <span className="town-wanted-count">
+          {seen}/{total}
+        </span>
+      </span>
+    </span>
   );
 }

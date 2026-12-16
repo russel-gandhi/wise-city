@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import "@fontsource/mr-dafoe/latin-400.css";
 import { Cards } from "../components/Cards";
 import { hrefFor } from "../useMode";
 import { usePrefersReducedMotion } from "../usePrefersReducedMotion";
@@ -29,10 +30,10 @@ export function ArenaPlaceholder() {
       <div className="arena-content">
         <Cards size={96} />
         <h1 className="arena-title">
-          Wise
-          <br />
-          City
+          <span className="arena-title-wise">Wise</span>
+          <span className="arena-title-city">City</span>
         </h1>
+        <p className="arena-tagline">Like Vice City, but the crimes are against overfitting.</p>
         <p className="arena-sub">
           A portfolio you walk around. Every building is a playable version of something Russel built.
         </p>
