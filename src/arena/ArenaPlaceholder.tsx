@@ -1,11 +1,12 @@
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import "@fontsource/mr-dafoe/latin-400.css";
 import { Cards } from "../components/Cards";
+import { lazyOptional } from "../lazyOptional";
 import { hrefFor } from "../useMode";
 import { usePrefersReducedMotion } from "../usePrefersReducedMotion";
 
-// Lazy, so Recruiter mode never downloads the shader.
-const Balatro = lazy(() => import("../components/reactbits/Balatro/Balatro"));
+// Lazy, so Recruiter mode never downloads the shader; optional, so a failed download leaves a plain background.
+const Balatro = lazyOptional(() => import("../components/reactbits/Balatro/Balatro"));
 
 /** The landing screen in front of the town. */
 export function ArenaPlaceholder() {
@@ -30,7 +31,7 @@ export function ArenaPlaceholder() {
       <div className="arena-content">
         <Cards size={96} />
         <h1 className="arena-title">
-          <span className="arena-title-wise">Wise</span>
+          <span className="arena-title-wise">Wise</span>{" "}
           <span className="arena-title-city">City</span>
         </h1>
         <p className="arena-tagline">Like Vice City, but the crimes are against overfitting.</p>
