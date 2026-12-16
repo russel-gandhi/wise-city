@@ -954,6 +954,47 @@ a {
   background: var(--paper-deep);
   border-color: var(--ink-soft);
 }
+.satya-verdict--warn {
+  background: #fdf1d8;
+  border-color: var(--gold);
+}
+.satya-offline,
+.satya-sure,
+.satya-live-note,
+.satya-steps-wait {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.satya-found {
+  font-weight: 700;
+}
+.satya-verdict ul.satya-sources {
+  margin: 0.25rem 0;
+  padding-left: 1.1rem;
+}
+.satya-steps {
+  margin: 0.4rem 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.satya-steps .is-running {
+  color: var(--ink-soft);
+}
+.satya-ms {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+.satya-how {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+.satya-how summary {
+  cursor: pointer;
+}
+.satya-live-note {
+  margin: 0.4rem 0 0;
+}
 .satya-claim {
   font-style: italic;
   color: var(--ink-soft);
