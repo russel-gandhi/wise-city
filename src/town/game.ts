@@ -97,9 +97,9 @@ export function startTown(canvas: HTMLCanvasElement, cb: TownCallbacks): TownHan
 
   if (import.meta.env.DEV) (window as unknown as { __town: KAPLAYCtx }).__town = k;
 
-  k.loadSprite("town", "/assets/kenney/tiny-town.png", { sliceX: 12, sliceY: 11 });
+  k.loadSprite("town", `${import.meta.env.BASE_URL}assets/kenney/tiny-town.png`, { sliceX: 12, sliceY: 11 });
   // Ninja Adventure (CC0): 4 facings × a 4-frame walk cycle, so the legs actually move.
-  k.loadSprite("hero", "/assets/ninja-adventure/hero.png", { sliceX: SHEET_COLS, sliceY: SHEET_ROWS });
+  k.loadSprite("hero", `${import.meta.env.BASE_URL}assets/ninja-adventure/hero.png`, { sliceX: SHEET_COLS, sliceY: SHEET_ROWS });
   // Kaplay's loadFont() draws this font as black boxes, so use the copy the page already loads via CSS,
   // and wait for it before anything draws text.
   k.load(document.fonts.load(`8px ${PIXEL_FONT}`).then(() => undefined));

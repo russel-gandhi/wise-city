@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { classifyAll, neuronsAlive, parseModel, type Layer, type Manifest, type ManifestModel } from "./model";
 
-const BASE = "/pruning/";
+const BASE = `${import.meta.env.BASE_URL}pruning/`;
 const BUDGETS = [1, 0.2, 0.05, 0.02, 0.01];
 const TOTAL = 266200;
 const GALLERY = [0, 1, 20, 21, 40, 41, 60, 61, 80, 81, 100, 101, 120, 121, 140, 141, 160, 161, 180, 181];
